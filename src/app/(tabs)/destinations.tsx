@@ -7,10 +7,9 @@ import {
 import { useAccount } from "@/context/account-context";
 import { translate } from "@/i18n/translations";
 import { getColors } from "@/theme";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { useRef } from "react";
 import type { ScrollViewInstance } from "react-native";
 
 const localDestinationImage = require("../../../assets/images/icon.png");
@@ -73,8 +72,22 @@ export default function DestinationsScreen() {
   return (
     <ScrollView
       ref={scrollViewRef}
-      contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={[
+        styles.container,
+        { backgroundColor: colors.background },
+      ]}
+      showsVerticalScrollIndicator={false}
     >
+      <View style={styles.hero}>
+        <Text style={[styles.eyebrow, { color: colors.accent }]}>MOROCCO</Text>
+        <Text style={[styles.heroTitle, { color: colors.text }]}>
+          Discover your next{"\n"}unforgettable place
+        </Text>
+        <Text style={[styles.heroSubtitle, { color: colors.muted }]}>
+          {destinations.length} remarkable destinations, from desert dunes to
+          Atlantic shores.
+        </Text>
+      </View>
       {destinations.map((destination) => (
         <View
           key={destination.id}
@@ -128,11 +141,46 @@ export default function DestinationsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { alignItems: "center", paddingVertical: 16 },
+  container: {
+    alignItems: "center",
+    paddingBottom: 112,
+    paddingTop: 12,
+  },
+  hero: {
+    paddingBottom: 22,
+    paddingHorizontal: 22,
+    width: "100%",
+  },
+  eyebrow: {
+    fontSize: 12,
+    fontWeight: "900",
+    letterSpacing: 2.4,
+    marginBottom: 8,
+  },
+  heroTitle: {
+    fontSize: 34,
+    fontWeight: "900",
+    letterSpacing: -1,
+    lineHeight: 39,
+  },
+  heroSubtitle: {
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 10,
+  },
   cardWrap: { width: "100%", alignItems: "center" },
   actions: { flexDirection: "row", gap: 8 },
-  favorite: { borderRadius: 18, paddingHorizontal: 14, paddingVertical: 8 },
-  favoriteText: { color: "white", fontWeight: "700" },
-  tripButton: { borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 8 },
+  favorite: {
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  favoriteText: { color: "white", fontWeight: "800" },
+  tripButton: {
+    borderRadius: 14,
+    borderWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
   signIn: { marginTop: -30, marginBottom: 30, color: "#666" },
 });

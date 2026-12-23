@@ -143,6 +143,23 @@ async function openDatabase() {
       (13, 'asset:icon', 10),
       (14, 'asset:icon', 11),
       (15, 'asset:icon', 12);
+
+    UPDATE photos SET url = CASE destination_id
+      WHEN 1 THEN 'https://images.unsplash.com/photo-1597212618440-806ec94eeda4?auto=format&fit=crop&w=1200&q=85'
+      WHEN 2 THEN 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1200&q=85'
+      WHEN 3 THEN 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85'
+      WHEN 4 THEN 'https://images.unsplash.com/photo-1548018560-c7196548e84d?auto=format&fit=crop&w=1200&q=85'
+      WHEN 5 THEN 'https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?auto=format&fit=crop&w=1200&q=85'
+      WHEN 6 THEN 'https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=1200&q=85'
+      WHEN 7 THEN 'https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=1200&q=85'
+      WHEN 8 THEN 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=85'
+      WHEN 9 THEN 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'
+      WHEN 10 THEN 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85'
+      WHEN 11 THEN 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'
+      WHEN 12 THEN 'https://images.unsplash.com/photo-1548018560-c7196548e84d?auto=format&fit=crop&w=1200&q=85'
+      ELSE url
+    END
+    WHERE url = 'asset:icon';
   `);
 
   return database;

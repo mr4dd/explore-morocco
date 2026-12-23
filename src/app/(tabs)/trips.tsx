@@ -9,7 +9,7 @@ import {
 import { getColors } from "@/theme";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -40,7 +40,16 @@ export default function TripsScreen() {
   const load = useCallback(() => {
     let active = true;
     getDestinations().then((rows) => {
-      if (active) setDestinations(rows);
+      if (active) {
+        setDestinations(rows);
+        const destinationId = Number(params.destinationId);
+        if (destinationId) {
+          const index = rows.findIndex(
+            (destination) => destination.id === destinationId,
+          );
+          if (index >= 0) setDestinationIndex(index);
+        }
+      }
     });
     if (user) {
       getTrips(user.id).then((rows) => {
@@ -50,18 +59,9 @@ export default function TripsScreen() {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [params.destinationId, user]);
 
   useFocusEffect(load);
-
-  useEffect(() => {
-    const destinationId = Number(params.destinationId);
-    if (!destinationId || destinations.length === 0) return;
-    const index = destinations.findIndex(
-      (destination) => destination.id === destinationId,
-    );
-    if (index >= 0) setDestinationIndex(index);
-  }, [params.destinationId, destinations]);
 
   async function addTrip() {
     if (!user || destinations.length === 0) return;
@@ -191,7 +191,7 @@ export default function TripsScreen() {
 
 const styles = StyleSheet.create({
   centered: { flex: 1, alignItems: "center", justifyContent: "center" },
-  container: { flexGrow: 1, padding: 16 },
+  container: { flexGrow: 1, paddingBottom: 112, paddingHorizontal: 16, paddingTop: 16 },
   heading: { fontSize: 22, fontWeight: "800", marginVertical: 14 },
   input: {
     borderWidth: 1,

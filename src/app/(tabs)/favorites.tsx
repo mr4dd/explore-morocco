@@ -64,5 +64,10 @@ export default function FavoritesScreen() {
 
 const styles = StyleSheet.create({
   centered: { flex: 1, alignItems: "center", justifyContent: "center" },
-  container: { alignItems: "center", flexGrow: 1, paddingVertical: 16 },
+  container: {
+    alignItems: "center",
+    flexGrow: 1,
+    paddingBottom: 112,
+    paddingTop: 16,
+  },
 });

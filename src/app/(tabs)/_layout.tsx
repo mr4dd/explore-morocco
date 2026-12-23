@@ -11,17 +11,34 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: true,
-        headerStyle: { backgroundColor: colors.surface },
+        headerStyle: {
+          backgroundColor: colors.background,
+          shadowColor: "transparent",
+        },
         headerTintColor: colors.text,
+        headerTitleStyle: { fontSize: 20, fontWeight: "800" },
+        headerShadowVisible: false,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
         tabBarStyle: {
           backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          height: 76,
+          borderTopWidth: 0,
+          borderWidth: 1,
+          borderColor: colors.border,
+          borderRadius: 24,
+          bottom: 10,
+          height: 72,
+          left: 12,
+          marginHorizontal: 12,
+          paddingBottom: 8,
           paddingTop: 8,
-          paddingBottom: 10,
+          position: "absolute",
+          right: 12,
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: 0.12,
+          shadowRadius: 18,
         },
       }}
     >

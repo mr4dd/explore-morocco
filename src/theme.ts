@@ -3,21 +3,25 @@ import { AppTheme } from "@/context/account-context";
 export function getColors(theme: AppTheme) {
   return theme === "dark"
     ? {
-        background: "#111827",
-        surface: "#1f2937",
-        surfaceAlt: "#374151",
-        text: "#f9fafb",
-        muted: "#cbd5e1",
-        border: "#4b5563",
-        accent: "#ef4444",
+        background: "#111310",
+        surface: "#1a1d18",
+        surfaceAlt: "#262a23",
+        text: "#f7f4ed",
+        muted: "#aaa89f",
+        border: "#34372f",
+        accent: "#d94f38",
+        accentSoft: "#4a2923",
+        warm: "#e8b44a",
       }
     : {
-        background: "#f6f3ee",
+        background: "#f7f5ef",
         surface: "#ffffff",
-        surfaceAlt: "#f1ede6",
-        text: "#171717",
-        muted: "#666666",
-        border: "#d8d2c8",
-        accent: "#9b2c2c",
+        surfaceAlt: "#f0eee7",
+        text: "#20231d",
+        muted: "#72766d",
+        border: "#e8e4da",
+        accent: "#b84a34",
+        accentSoft: "#f6e7e2",
+        warm: "#d8a83d",
       };
 }
